@@ -1,9 +1,8 @@
-use @printf[I32](fmt: Pointer[None] tag, ...)
+use @printf[I32](fmt: Pointer[U8] tag, ...)
 
 trait Foo
   fun apply() =>
-    // Error: Can't call an FFI function in a default method or behavior
-    @printf("Hello from trait Foo\n".cstring())
+    @printf("%s\n".cstring(), "Hello from trait Foo".cstring())
 
 actor Main is Foo
   new create(env: Env) =>
