@@ -28,6 +28,12 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 If you are running on an Anthropic model, use `claude-opus-4-6` for writing comments, documentation, and other prose. Prose quality from Anthropic models dropped starting with Opus 4.7 and has gotten worse with each subsequent release.
 
+## Writing tutorial prose
+
+Before drafting or revising a lesson, read [Variables](docs/expressions/variables.md) and [Actors](docs/types/actors.md). In Variables, notice how the author introduces a declaration, walks through what it does, and answers a question the reader might ask next. In Actors, notice how the author starts with a class the reader already knows and changes the example to teach a new concept.
+
+For assumed knowledge, check the lessons that come before yours in the tutorial. When you review your draft, choose a passage from Variables or Actors that teaches a similar idea and compare how you explain it. Do you speak directly to the reader? Can they follow the example and explain what happened? For the intended audience and guidance on explaining a difficult idea in more than one way, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Local Verification
 
 - **mkdocs**: Run via venv (`pip install -r requirements.txt`, then `mkdocs serve` or `mkdocs build`)
