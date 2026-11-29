@@ -14,10 +14,12 @@ The normal way to handle that is to be sure you're using just the code you need 
 
 But we can do better than that.
 
-In Pony, you can optionally declare a set of _safe_ modules on the `ponyc` command line, like this:
+In Pony, you can optionally declare a set of _safe_ modules on the `ponyc` command line. For example, on a POSIX system:
 
 ```sh
 ponyc --safe=files:net:process my_project
 ```
 
-Here, we are declaring that only the `files`, `net` and `process` packages are allowed to use C-FFI calls. We've established our trust boundary: any other packages that try to use C-FFI calls will result in a compile-time error.
+With this command, `files`, `net` and `process` may make C-FFI calls. The compiler also includes `builtin` in the safe list automatically. A C-FFI call in any other module is a compile-time error.
+
+What code have you trusted when you list `files`? The compiler resolves each name on the safe list to a directory. For a name like `files`, it first checks for a directory of that name where you ran `ponyc`, then checks the compiler's search paths. A module may use the C-FFI only if its directory matches one on the resolved list. When you review which code may call C, check which directories your build selects. See [How the compiler finds a module](../modules/use-statement.md#how-the-compiler-finds-a-module) for how a `use` in a source file is resolved.
