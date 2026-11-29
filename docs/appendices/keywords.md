@@ -14,7 +14,7 @@ This listing explains the usage of every Pony keyword.
 | `compile_intrinsic` | implementation is written in C and not available as Pony code                                          |
 | `continue`          | continues a loop with the next iteration                                                               |
 | `consume`           | move a value to a new variable, leaving the original variable empty                                    |
-| `digestof`          | create a `USize` value that summarizes the Pony object, similar to a Java object's `hashCode()` value. |
+| `digestof`          | compute a `USize` from a value's [identity](/expressions/equality.md#identity-equality). Different values can have the same digest. |
 | `do`                | loop statement, or after a with statement                                                              |
 | `else`              | conditional statement in if, iftype, for, while, repeat, try (as a catch block), match                 |
 | `elseif`            | conditional statement, also used with `ifdef` and `iftype`                                               |
