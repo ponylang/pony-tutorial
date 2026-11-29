@@ -65,3 +65,19 @@ If you are using a locator string that includes a colon, for example, an absolut
 ```
 
 To allow use commands to be portable across operating systems, and to avoid confusion with escape characters, '/' should always be used as the path separator in use commands, even on Windows.
+
+## How the compiler finds a module
+
+Suppose you write `use "time"` in `app/main.pony`. The compiler first looks for a directory called `app/time`. If that directory exists, you get the types defined there, even though the standard library also contains a module called `time`. Each `use` starts in the directory containing the file where you wrote it. You can run `ponyc app` from its parent directory and the lookup still starts in `app`.
+
+The compiler looks for a directory named `time` inside each of the following locations and stops at the first match:
+
+1. The directory containing the importing file.
+2. A `pony_modules` directory in the **parent** of the importing file's directory, then one in each successive parent up to the filesystem root. The compiler repeats this search starting at the parent of the module you asked it to compile.
+3. The compiler installation's search directories, including the standard library.
+4. Directories you supplied with `--path`, then directories in the `PONYPATH` environment variable.
+5. Any additional system search directories for your operating system.
+
+If you mean a particular directory, you can give its path. For instance, `use "./time"` in `app/main.pony` requires `app/time` to exist. A path starting with `./` or `../` is always relative to the importing file's directory. An absolute path goes straight to the specified directory. In both cases, a missing directory is a compile-time error.
+
+When you review a dependency, check which directory its name selects. A local module can supply different code under a familiar name. The [safe modules list](../object-capabilities/trust-boundary.md#safe-modules) also identifies trusted code by its directory.
