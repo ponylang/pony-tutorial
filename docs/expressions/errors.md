@@ -44,6 +44,29 @@ Everywhere that an error can be generated in Pony (an error command, a call to a
 
 Prior to Pony 0.16.0, call sites of partial functions were not required to be marked with a `?`. This often led to confusion about the possibilities for control flow when reading code. Having every partial function call site clearly marked makes it very easy for the reader to immediately understand everywhere that a block of code may jump away to the nearest error handler, making the possible control flow paths more obvious and explicit.
 
+## Handling two partial calls
+
+Suppose you want to read a number from the command line. First you need the argument. `env.args(0)?` is the name used to run the program, so `env.args(1)?` gives you the first argument after the program name. Then you need to convert that string to an unsigned integer with `u64()?`. Either call can raise an error.
+
+If you just want to print a usage message in either case, put both calls in one `try` and print the message in its `else`. But what if you want to tell the person running the program what went wrong? A Pony error carries no value that identifies which call failed. Give each call its own handler.
+
+```pony
+--8<-- "errors-separate-handlers.pony"
+```
+
+When you leave out the argument, the first `else` prints a message and `return` ends the constructor. When you supply an argument, the first `try` gives `arg` its value. If the conversion fails, you can use that same string in the second error message.
+
+If you build the program in a directory named `number`, you can try all three cases.
+
+```console
+$ ./number
+Please supply a number.
+$ ./number hello
+Expected an unsigned integer, got 'hello'.
+$ ./number 42
+You entered 42
+```
+
 ## Partial constructors and behaviours
 
 Class constructors may also be marked as partial. If a class constructor raises an error then the construction is considered to have failed and the object under construction is discarded without ever being returned to the caller.
@@ -94,9 +117,7 @@ The only language construct that can raise an error, other than the `error` comm
 
 ## Comparison to exceptions in other languages
 
-Pony errors behave very much the same as those in C++, Java, C#, Python, and Ruby. The key difference is that Pony errors do not have a type or instance associated with them. This makes them the same as C++ exceptions would be if a fixed literal was always thrown, e.g. `throw 3;`. This difference simplifies error handling for the programmer and allows for much better runtime error handling performance.
-
-The `else` handler in a `try` expression is just like a `catch(...)` in C++, `catch(Exception e)` in Java or C#, `except:` in Python, or `rescue` in Ruby. Since exceptions do not have types there is no need for handlers to specify types or to have multiple handlers in a single try block.
+If you're used to catching exceptions by type, you might expect to write one handler for a missing argument and another for a failed conversion on the same `try`. In Pony, the `else` handles any error raised in the body of that `try`, much like `catch(...)` in C++. In the [command-line example](#handling-two-partial-calls), you can print a different message for each error because you put the two calls in separate `try` expressions.
 
 The `then` block in a `try` expression is just like a `finally` in Java, C#, or Python and `ensure` in Ruby.
 
