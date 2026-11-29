@@ -10,6 +10,14 @@ Identity equality checks in Pony are done via the `is` keyword. `is` verifies th
 --8<-- "equality-identity-equality.pony"
 ```
 
+The `digestof` operator gives you a `USize` based on identity. If two references point to the same object, they have the same digest.
+
+```pony
+--8<-- "equality-digestof.pony:6:9"
+```
+
+Both lines print `true` because `b` refers to the object you created for `a`. Different objects can have the same digest, so use `is` to test identity. An identity-based map uses the standard library's `HashIs` to hash a key's digest. When hashes match, `HashIs` compares the keys with `is`.
+
 ## Structural equality
 
 Structural equality checking in Pony is done via the infix operator `==`. It verifies that two items have the same value. If the identity of the items being compared is the same, then by definition they have the same value.
