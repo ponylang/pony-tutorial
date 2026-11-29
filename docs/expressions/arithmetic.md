@@ -99,10 +99,16 @@ Converting between integer types in Pony needs to happen explicitly. Each numeri
 --8<-- "arithmetic-explicit-numeric-conversion.pony"
 ```
 
-For each conversion operation there exists an unsafe counterpart, that is much faster when converting from and to floating point numbers. All these unsafe conversion between numeric types are undefined if the target type is smaller than the source type, e.g. if we convert from `I64` to `F32`.
+Each conversion has an unsafe counterpart. For example, `u8_unsafe()` converts an integer to a `U8` provided its value fits in the range 0 to 255. An `I64` takes up more space than a `U8`, but `I64(1).u8_unsafe()` still returns `1`. If you call the same method on `I64(256)` or `I64(-1)`, the result is undefined. You can find the conditions for each unsafe conversion in the [standard library reference](https://stdlib.ponylang.io/builtin-Real/#u8_unsafe).
 
 ```pony
---8<-- "arithmetic-unsafe-conversion.pony"
+--8<-- "arithmetic-unsafe-conversion.pony:1:2"
+```
+
+What if you convert an integer to a floating-point type? In this example the integer 12 is exactly representable as an `F32`, so the result is `12.0`.
+
+```pony
+--8<-- "arithmetic-unsafe-conversion.pony:4:4"
 ```
 
 Here is a full list of all available conversions for numeric types:
