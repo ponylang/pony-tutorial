@@ -1,3 +1,5 @@
 # Overview
 
-Pony's type system is what makes it special. There's plenty to love about it otherwise but, in the end, it's the type system that contains much of what makes Pony novel. In this chapter, we are going to explore the basics of the type system. If you worked with a statically typed language before, there shouldn't be anything surprising to you. By the time you've finished this chapter, you should have a handle on basics of the Pony type system.
+In Hello World, you called `env.out.print("Hello, world!")`. Why can you access `out` on `env`? The constructor declared `env` to be an `Env`, and that type defines the field. When you define a type of your own, you decide what other code can do with it.
+
+In this chapter you'll write a class that keeps track of a wombat's hunger and an actor that can receive a message asking it to eat. You'll also see how to describe alternatives. If a variable `x` might hold a string or have no string at all, you can give it the union type `(String | None)` and use `None` for the missing string.

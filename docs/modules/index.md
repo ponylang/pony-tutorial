@@ -1,6 +1,10 @@
 # Overview
 
-Pony code is organised into __modules__. Each program is a single module, possibly using other modules. A reusable set of Pony source files is a __package__.
+When your program grows, you might want to move a class into its own file. Put that file in the same directory as your `Main` actor and you can still use the class by name. The files in that directory belong to the same __module__.
+
+What if you want to use the class in a second program? Move the class into a directory of its own. Now either program can add a `use` statement in the file that needs the class. This makes the public types from that module available in that file.
+
+A __package__ groups reusable Pony code and can contain several modules. You'll see how to use code from the Pony standard library when you get the current time from its `time` package.
 
 ## The module structure
 
