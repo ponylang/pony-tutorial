@@ -1,13 +1,12 @@
-use @printf[I32](fmt: Pointer[None] tag, ...)
+use @printf[I32](fmt: Pointer[U8] tag, ...)
 
 trait Foo
   fun apply() =>
-    // OK
-    Printf("Hello from trait Foo\n")
+    Printf("Hello from trait Foo")
 
 primitive Printf
   fun apply(str: String) =>
-    @printf(str.cstring())
+    @printf("%s\n".cstring(), str.cstring())
 
 actor Main is Foo
   new create(env: Env) =>

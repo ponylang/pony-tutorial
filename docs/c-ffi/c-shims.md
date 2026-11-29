@@ -124,7 +124,7 @@ This matters for dependencies, too. A module you depend on can ship a `.c`, and 
 
 ## Platform support
 
-Windows targets are not supported yet. A module containing a `.c` fails on Windows with `C shims are not yet supported when targeting Windows: MSVC include discovery is not implemented`, until that discovery lands. This includes any dependency you pull in that ships a shim.
+To compile a C shim for Windows, build on a Windows host with the Microsoft Visual C++ toolchain and the Windows SDK installed. ponyc uses their include directories to find the C headers.
 
 On macOS, shims resolve system headers through the SDK's `usr/include`; framework-style includes (clang's `-F`) are not supported.
 
