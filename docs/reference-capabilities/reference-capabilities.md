@@ -97,6 +97,8 @@ When we use a String we usually mean an immutable string value, so we make `val`
 
 __So do I have to specify a reference capability when I define a type?__ Only if you want to. There are sensible defaults that most types will use. These are `ref` for classes, `val` for primitives (i.e. immutable references), and `tag` for actors.
 
+When you write a generic type or method, you can allow a set of capabilities for a type parameter. You’ll recognise these sets by names like `#read`. For example, `A: Any #read` lets the caller supply a type with the `ref`, `val`, or `box` capability. All three allow you to read through the reference. See [Capability Constraints](/generics/generic-constraints.md#capability-constraints) for the other sets.
+
 ## How to create objects with different capabilities
 
 When you write a constructor, by default, that constructor will either create a new object with `ref` or `tag` as the capability. In the case of actors, the constructor will always create a `tag`. For classes, it defaults to `ref` but you can create with other capabilities. Let's take a look at an example:
