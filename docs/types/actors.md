@@ -48,7 +48,15 @@ This looks just like a synchronous function call but we're actually **passing a 
 
 If you are familiar with actor-based languages like Erlang, you are familiar with the concept of "message passing". It's how actors communicate with one another. Behaviours are the Pony equivalent. When you call a behavior on an actor, you are sending it a message.
 
-If you aren't familiar with message passing, don't worry about it. We've got you covered. All will be explained below.
+What if you want the aardvark to tell you its name? You can give it a reference to the actor that should receive the reply.
+
+```pony
+--8<-- "actors-reply.pony"
+```
+
+In `Main.create`, `this` refers to the current actor, the instance of `Main`. Calling `aardvark.tell_name(this)` sends that reference to the aardvark. The call returns immediately. When the aardvark runs `tell_name`, it uses the reference in `caller` to send a message back to `Main`.
+
+The name travels back as the argument to `receive_name`. When `Main` runs that behaviour, it prints `Arnie` using the output stream it saved in its constructor.
 
 ## Concurrent
 
