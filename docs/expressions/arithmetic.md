@@ -4,9 +4,7 @@ Arithmetic is about the stuff you learn to do with numbers in primary school: Ad
 
 As introduced in [Primitives](/types/primitives.md#built-in-primitive-types) numeric types in Pony are represented as a special kind of primitive that maps to machine words. Both integer types and floating point types support a rich set of arithmetic and bit-level operations. These are expressed as [Infix Operators](/expressions/ops.md#infix-operators) that are implemented as plain functions on the numeric primitive types.
 
-Pony focuses on two goals, performance and safety. From time to time, these two goals collide. This is true especially for arithmetic on integers and floating point numbers. Safe code should check for overflow, division by zero and other error conditions on each operation where it can happen. Pony tries to enforce as many safety invariants at compile time as it possibly can, but checks on arithmetic operations can only happen at runtime. Code focused on performance should execute integer arithmetic as fast and with as few CPU cycles as possible. Checking for overflow is expensive, doing plain dangerous arithmetic that is possibly subject to overflow is cheap.
-
-Pony provides different ways of doing arithmetic to give programmers the freedom to chose which operation suits best for them, the safe but slower operation or the fast one, because performance is crucial for the use case.
+What should happen when you add one to the largest number an integer type can hold? Pony gives you a choice of operators depending on whether you want the result to wrap around, want to detect overflow, or already know the result will fit.
 
 ## Numeric Fundamentals
 
@@ -39,13 +37,13 @@ When an arithmetic operation produces a result outside the representable range, 
 --8<-- "arithmetic-numeric-fundamentals.pony"
 ```
 
-This wrap-around behaviour is a consequence of how fixed-width binary arithmetic works — the result is computed and then only the low N bits are kept. Different languages handle this differently: some leave it undefined, some throw an exception, and Pony wraps around by default. The next section covers Pony's specific approach in detail.
+A `U8` has eight bits. Adding one to 255 gives 256, which takes nine bits to write in binary. With ordinary addition, Pony keeps the low eight bits, which are all zero. For an N-bit integer, keeping the low N bits is arithmetic modulo 2<sup>N</sup>.
 
 ## Integers
 
 ### Pony's default Integer Arithmetic
 
-Doing arithmetic on integer types in Pony with the well known operators like `+`, `-`, `*`, `/` etc. tries to balance the needs for performance and correctness. All default arithmetic operations do not expose any undefined behaviour or error conditions. That means it handles both the cases for overflow/underflow and division by zero. Overflow and underflow are handled with wrap-around semantics, using two's complement representation for signed integers. In that respect we get behaviour like:
+Integer addition, subtraction, multiplication and negation wrap around when the result falls outside the type's range. For signed integers, the same bits are interpreted using two's complement.
 
 ```pony
 --8<-- "arithmetic-default-integer-arithmetic.pony"
@@ -53,7 +51,7 @@ Doing arithmetic on integer types in Pony with the well known operators like `+`
 
 Division by zero is a special case, which affects the division `/` and remainder `%` operators. In Mathematics, division by zero is undefined. In order to avoid either defining division as partial, throwing an error on division by zero or introducing undefined behaviour for that case, the _normal_ division is defined to be `0` when the divisor is `0`. This might lead to silent errors, when used without care. Choose [Partial and checked Arithmetic](#partial-and-checked-arithmetic) to detect division by zero.
 
-In contrast to [Unsafe Arithmetic](#unsafe-integer-arithmetic) default arithmetic comes with a small runtime overhead because unlike the unsafe variants, it does detect and handle overflow and division by zero.
+Wrapping gives you a defined result without checking whether overflow occurred.
 
 ---
 
@@ -66,16 +64,16 @@ In contrast to [Unsafe Arithmetic](#unsafe-integer-arithmetic) default arithmeti
 | `%`      | `rem()`  | `x % 0 = 0`                                   |
 | `%%`     | `mod()`  | `x %% 0 = 0`                                  |
 | `-`      | `neg()`  | wrap around on over-/underflow                |
-| `>>`     | `shr()`  | filled with zeros, so `x >> 1 == x/2` is true |
-| `<<`     | `shl()`  | filled with zeros, so `x << 1 == x*2` is true |
+| `>>`     | `shr()`  | fills with the sign bit for signed integers, zeros for unsigned integers |
+| `<<`     | `shl()`  | fills the low bits with zeros |
 
 ---
 
 ### Unsafe Integer Arithmetic
 
-Unsafe integer arithmetic comes close to what you can expect from integer arithmetic in C. No checks, _raw speed_, possibilities of overflow, underflow or division by zero. Like in C, overflow, underflow and division by zero scenarios are undefined. Don't rely on the results in these cases. It could be anything and is highly platform specific. Division by zero might even crash your program with a `SIGFPE`. Our suggestion is to use these operators only if you can make sure you can exclude these cases.
+Unsafe addition assumes the result fits in the integer type. For example, `U8(255) +~ 1` overflows, so its behaviour is undefined. The compiler can optimise on the assumption that overflow never occurs. Use ordinary `+` if you need the result to wrap around.
 
-Here is a list with all unsafe operations defined on Integers:
+The table lists unsafe integer operators. For both shifts, the shift count must be less than the integer width.
 
 ---
 
@@ -84,12 +82,12 @@ Here is a list with all unsafe operations defined on Integers:
 | `+~`     | `add_unsafe()` | Overflow  E.g. `I32.max_value() +~ I32(1)`                    |
 | `-~`     | `sub_unsafe()` | Overflow                                                      |
 | `*~`     | `mul_unsafe()` | Overflow.                                                     |
-| `/~`     | `div_unsafe()` | Division by zero and overflow. E.g. `I32.min_value() / I32(-1)` |
+| `/~`     | `div_unsafe()` | Division by zero and overflow. E.g. `I32.min_value() /~ I32(-1)` |
 | `%~`     | `rem_unsafe()` | Division by zero and overflow.                                |
 | `%%~`    | `mod_unsafe()` | Division by zero and overflow.                                |
-| `-~`     | `neg_unsafe()` | Overflow. E.g. `-~I32.max_value()`                            |
+| `-~`     | `neg_unsafe()` | Overflow. E.g. `-~I32.min_value()`                            |
 | `>>~`    | `shr_unsafe()` | If non-zero bits are shifted out. E.g. `I32(1) >>~ U32(2)`    |
-| `<<~`    | `shl_unsafe()` | If bits differing from the final sign bit are shifted out.    |
+| `<<~`    | `shl_unsafe()` | Signed: bits differing from the final sign bit are shifted out. Unsigned: nonzero bits are shifted out.    |
 
 ---
 
@@ -134,7 +132,7 @@ Here is a full list of all available conversions for numeric types:
 
 ### Partial and Checked Arithmetic
 
-If overflow or division by zero are cases that need to be avoided and performance is no critical priority, partial or checked arithmetic offer great safety during runtime. Partial arithmetic operators error on overflow/underflow and division by zero. Checked arithmetic methods return a tuple of the result of the operation and a `Boolean` indicating overflow or other exceptional behaviour.
+If your program needs to detect overflow, use partial or checked arithmetic. For example, `U8(255) +? 1` raises an error that you can handle in a `try` expression. The checked method `U8(255).addc(1)` returns `(0, true)`. The first element is the wrapped sum and the second tells you that it overflowed.
 
 ```pony
 --8<--
@@ -144,8 +142,6 @@ arithmetic-partial-and-check-arithmetic.pony:22:22
 arithmetic-partial-and-check-arithmetic.pony:24:26
 --8<--
 ```
-
-Partial as well as checked arithmetic comes with the burden of handling exceptions on every case and incurs some performance overhead, be warned.
 
 | Partial Operator | Method        | Description                                       |
 | ---------------- | ------------- | ------------------------------------------------- |
