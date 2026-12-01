@@ -43,25 +43,21 @@ type-aliases-enumerations-apply.pony:11:13
 
 ## Complex types
 
-Suppose you want to call both `fly()` and `swim()` on the same object. You can give that combination of interfaces a name:
+If a type is complicated, it can be nice to give it a mnemonic name. For example, if we want to say that a type must implement more than one interface, we could say:
 
 ```pony
---8<-- "type-aliases-complex-types-interface.pony:6:16"
+--8<-- "type-aliases-complex-types-interface.pony:6:15"
 ```
 
-The `&` means __and__. A `FlyingSwimmer` must satisfy both `Flyer` and `Swimmer`. This is called an __intersection__ type. Our `Duck` satisfies both interfaces because it implements both methods.
-
-You can also use an intersection of traits. Here `Duck` declares that it provides `FlyingSwimmer` and inherits the two methods from the traits:
+This use of complex types applies to traits, not just interfaces:
 
 ```pony
---8<-- "type-aliases-complex-types-trait.pony:6:14"
+--8<-- "type-aliases-complex-types-trait.pony:6:15"
 ```
 
-With either definition, you can use the alias wherever you need both methods:
+There's another new concept here: the type has a `&` in it. This is similar to the `|` of a __union__ type: it means this is an __intersection__ type. That is, it's something that must be _all_ of `HasName`, `HasAge` _and_ `HasFeelings`.
 
-```pony
---8<-- "type-aliases-complex-types-interface.pony:3:4"
-```
+But the use of `type` here is exactly the same as the enumeration example above, it's just providing a name for a type that is otherwise a bit tedious to type out over and over.
 
 Another example, this time from the standard library, is `SetIs`. Here's the actual definition:
 

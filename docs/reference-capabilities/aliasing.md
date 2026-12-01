@@ -36,23 +36,9 @@ There are three things that count as making an alias:
 
 1. When you __assign__ a value to a variable or a field.
 2. When you __pass__ a value as an argument to a method.
-3. When you __call a method__, the method body can refer to the receiver as `this`. The receiver capability in the method declaration tells you what the method can do through `this`.
+3. When you __call a method__, an alias of the receiver of the call is created. It is accessible as `this` within the method body.
 
 In all three cases, you are making a new _name_ for the object. This might be the name of a local variable, the name of a field, or the name of a parameter to a method.
-
-Suppose you have an isolated wombat and want to feed it. Its `feed` method needs a `ref` so it can change the wombat's hunger level.
-
-```pony
---8<-- "aliasing-method-receivers.pony:1:5"
-```
-
-You can call that method on a `Wombat iso`:
-
-```pony
---8<-- "aliasing-method-receivers.pony:12:13"
-```
-
-Inside `feed`, `this` is a `Wombat ref`. The method takes no arguments and returns `None`, so [automatic receiver recovery](recovering-capabilities.md#automatic-receiver-recovery) allows the call. When it returns, you can still use `wombat` as a `Wombat iso`.
 
 ## Alias types
 
@@ -79,17 +65,3 @@ To show a type is ephemeral, we put a `^` at the end. For example:
 Here, our function takes an isolated Wombat as a parameter and returns an ephemeral isolated Wombat.
 
 This is useful for dealing with `iso` and `trn` types, and for generic types, but it's also important for constructors. A constructor always returns an ephemeral type, because it's a new object.
-
-What if a method needs `this` to be a `Wombat iso`? Here's a method we can add to the same class:
-
-```pony
---8<-- "aliasing-method-receivers.pony:7:8"
-```
-
-The compiler rejects `wombat.release()` because the caller would still have its isolated reference while the method held another. To give the method the isolated reference, consume the caller's variable:
-
-```pony
---8<-- "aliasing-method-receivers.pony:14:15"
-```
-
-The method returns the isolated reference to you with `consume this`. You can now feed the same wombat through `released`. The original name, `wombat`, has been consumed.

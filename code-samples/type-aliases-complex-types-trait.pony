@@ -1,14 +1,17 @@
 actor Main
   new create(env: Env) =>
-    let duck: FlyingSwimmer = Duck
-    env.out.print(duck.fly() + " " + duck.swim())
+    let bob: Person = Bob
+    env.out.print(bob.name() + ", aged " + bob.age().string() + ", feels \"" + bob.feeling() + "\"")
+    
+trait HasName
+  fun name(): String => "Bob"
 
-trait Flyer
-  fun fly(): String => "Flap!"
+trait HasAge
+  fun age(): U32 => 42
 
-trait Swimmer
-  fun swim(): String => "Splash!"
+trait HasFeelings
+  fun feeling(): String => "Great!"
 
-type FlyingSwimmer is (Flyer & Swimmer)
+type Person is (HasName & HasAge & HasFeelings)
 
-class Duck is FlyingSwimmer
+class Bob is Person

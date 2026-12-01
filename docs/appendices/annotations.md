@@ -6,7 +6,7 @@ In Pony, we provide a special syntax for implementation-specific annotations to 
 --8<-- "appendices-annotations-syntax.pony"
 ```
 
-Here, `annotation1` and `annotation2` can be any valid Pony identifier, i.e. a sequence of alphanumeric characters starting with a letter or an underscore. An annotation can optionally carry an integer argument in parentheses, as shown with `annotation_with_argument(100)` above.
+Here, `annotation1` and `annotation2` can be any valid Pony identifier, i.e. a sequence of alphanumeric characters starting with a letter or an underscore. An annotation can take an integer argument in parentheses, as in `annotation_with_argument(100)`, or a comma-separated list of one or more identifiers, as in `mutate_only(aor, ror)`. The allowed arguments depend on the annotation.
 
 ## What can be annotated
 
@@ -47,7 +47,7 @@ Annotations are entirely implementation-specific. In other words, the Pony compi
 
 ### Annotations in the Pony compiler
 
-The following annotations are recognised by the Pony compiler. Note that the Pony compiler will ignore annotations that it doesn't recognise, as well as the annotations described here if they're encountered in an unexpected place.
+The following annotations are recognised by the Pony compiler.
 
 #### `packed`
 
@@ -159,3 +159,23 @@ A trait method can carry `\noalloc\`, requiring every implementer to match. Insi
 A `\noalloc\` method cannot call C functions through FFI, call bare lambdas, send messages, or create actors.
 
 The body check runs only in release builds. The release optimizer can move short-lived objects to the stack, and those pass the check. Signature conformance (a trait requiring `\noalloc\`) is checked in every build.
+
+#### `nomutate`
+
+Recognised on concrete types (`actor`, `class`, `struct`, `primitive`) and methods (`new`, `fun`, `be`). On a method with a body, `\nomutate\` suppresses mutations in the method. On a trait or interface method without a body, it suppresses mutations in that method's parameter defaults. See the [rules for traits and interfaces](#mutate_only-and-mutate_except).
+
+```pony
+--8<-- "appendices-annotations-nomutate-annotation.pony"
+```
+
+On a type, `\nomutate\` suppresses mutations by default. To enable mutations in an individual method, annotate it with `mutate_only`.
+
+#### `mutate_only` and `mutate_except`
+
+Recognised on concrete types (`actor`, `class`, `struct`, `primitive`) and methods (`new`, `fun`, `be`), including trait and interface methods with or without a body. Each takes one or more mutation category codes. `\mutate_only(aor, ror)\` selects just the listed categories. `\mutate_except(aor, ror)\` removes the listed categories from the current selection.
+
+A type's selection limits all methods written in the type. A method's `mutate_only` must list only categories allowed by the type's `mutate_only` or `mutate_except`. The compiler checks this even without `--mutate`. Use at most one of `nomutate`, `mutate_only` and `mutate_except` on a declaration.
+
+When a type inherits a default body from a trait or interface, the mutation annotation on the method that supplies the body applies to that body. An annotation on the inheriting type, or on a method without a body that the type also inherits, doesn't change which mutations that body gets. The type's `mutate_only` or `mutate_except` must still allow every category that the body's `mutate_only` lists, or compilation fails. A mutation annotation on a trait or interface method without a body applies to that method's parameter defaults. A call through the trait or interface type uses those defaults. The command-line filters can narrow any of these selections further.
+
+See [Mutation Testing](/testing/mutation-testing.md#selecting-mutations-in-source) for a worked example.
