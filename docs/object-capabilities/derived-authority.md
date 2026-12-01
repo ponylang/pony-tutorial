@@ -16,7 +16,7 @@ Here is a program that connects to example.com via TCP on port 80 and quits:
 --8<-- "derived-authority-delegating-and-restricting-authority.pony"
 ```
 
-The `use notifier = "net/notifier"` line imports the `net/notifier` subpackage under the name `notifier`, so its types are accessed as `notifier.ClientTCPConnection`. The [Use Statement](../modules/use-statement.md) page covers this syntax in detail.
+The `use notifier = "net/notifier"` line imports the `net/notifier` subpackage under the name `notifier`, so its types are accessed as `notifier.ClientTCPConnection`. The [Use Statement](/packages/use-statement.md) page covers this syntax in detail.
 
 The `Main` actor authorizes the `Connect` actor by passing a `TCPConnectAuth` token created from the ambient authority token in `env.root`. The ambient authority token is unforgeable since the `AmbientAuth` constructor is private and the only existing instance is provided by the runtime itself.
 

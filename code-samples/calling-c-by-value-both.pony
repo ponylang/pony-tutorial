@@ -8,7 +8,7 @@ struct Point
 
 actor Main
   new create(env: Env) =>
-    let p: Point = Point
+    let p = Point
     p.x = 3
     p.y = 4
     let scaled = @scale_point(p, 2)

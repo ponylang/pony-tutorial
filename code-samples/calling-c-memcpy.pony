@@ -1,9 +1,11 @@
-use @memcpy[Pointer[U8]](
-  dst: Pointer[None] tag, src: Pointer[None] tag, n: USize)
+// The C type is void* memcpy(void *restrict dst, const void *restrict src, size_t n);
+use @memcpy[Pointer[U8]](dst: Pointer[None] tag, src: Pointer[None] tag, n: USize)
 
-actor Main
-  new create(env: Env) =>
-    let source = "Hello"
-    let copy = recover iso Array[U8].init(0, source.size()) end
-    @memcpy(copy.cpointer(), source.cpointer(), source.size())
-    env.out.print(String.from_iso_array(consume copy))
+// Now we can use memcpy with any Pointer type
+let out: Pointer[Pointer[U8] tag] tag = // ...
+let outlen: Pointer[U8] tag = // ...
+let ptr: Pointer[U8] tag = // ...
+let size: USize = // ...
+// ...
+@memcpy(out, addressof ptr, size.bitwidth() / 8)
+@memcpy(outlen, addressof size, 1)

@@ -104,7 +104,7 @@ It returns the _old_ value of `_hunger_level`.
 
 __Wait, seriously? The _old_ value?__ Yes. In Pony, assignment is an expression rather than a statement. That means it has a result. This is true of a lot of languages, but they tend to return the _new_ value. In other words, given `a = b`, in most languages, the value of that is the value of `b`. But in Pony, the value of that is the _old_ value of `a`.
 
-__Why would I want the old value?__ Suppose you want to take the value out of a field. You can assign its replacement and get the old value back in the same expression, so the field always has a value. We’ll use this later in [Destructive read](../reference-capabilities/consume-and-destructive-read.md#destructive-read). You can also use it to swap two variables. In most languages, to swap the values of `a` and `b` you need to do something like:
+__...why?__ It's called a "destructive read", and it lets you do awesome things with a capabilities-secure type system. We'll talk about that later. For now, we'll just mention that you can also use it to implement a _swap_ operation. In most languages, to swap the values of `a` and `b` you need to do something like:
 
 ```pony
 --8<-- "classes-swap-values.pony:6:8"
@@ -115,8 +115,6 @@ In Pony, you can just do:
 ```pony
 --8<-- "classes-swap-values-sugar.pony:6:6"
 ```
-
-The assignment on the right, `b = a`, runs first. If `a` starts at 1 and `b` at 2, it stores 1 in `b` and returns the old value of `b`, which is 2. The outer assignment stores that 2 in `a`.
 
 ### Finalisers
 

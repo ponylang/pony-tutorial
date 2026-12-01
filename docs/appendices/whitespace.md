@@ -52,8 +52,6 @@ By convention, a docstring should be a triple-quoted string, and it should use M
 --8<-- "appendices-whitespace-docstrings.pony"
 ```
 
-The compiler reads your docstring as a [Pony string literal](../expressions/literals.md#triple-quoted-strings). When you generate API documentation with `pony-doc`, its default output is a MkDocs project. MkDocs renders the text using [Python-Markdown](https://python-markdown.github.io/). For example, write `**bold**` inside the docstring and the reader sees **bold**. Leave a blank line to start a new paragraph. To show a Pony code example, put three backticks followed by `pony` on a line before the example and three backticks on a line after it.
-
 ## Comments
 
 Use __docstrings__ first! But if you need to put some comments in the implementation of your methods, perhaps to explain what's happening on various lines, you can use C++ style comments. In Pony, block comments can be nested.

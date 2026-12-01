@@ -78,13 +78,13 @@ It's also possible to use a _capture list_ to create new names for things. A cap
 
 The type of a lambda is also declared using curly brackets. Within the brackets, the function parameter types are specified within parentheses followed by an optional colon and return type. The example above uses `{(String)}` to be the type of a lambda function that takes a `String` as an argument and returns nothing.
 
-Look at the lambda passed to `reduce`. It adds its two arguments without capturing anything from the surrounding scope, so Pony gives the lambda object the reference capability `val`. A lambda that captures a variable defaults to `ref`.
+If the lambda object is not declared with a specific reference capability, the reference capability is inferred from the structure of the lambda. If the lambda does not have any captured references, it will be `val` by default; if it does have captured references, it will be `ref` by default. The following is an example of a `val` lambda object:
 
 ```pony
 --8<-- "object-literals-lambda-reference-capabilities.pony"
 ```
 
-The `box` after the closing brace in the type of `f` tells you how `reduce` can use the lambda. It gives `reduce` a read-only reference, which is enough to call the lambda's `apply` method. You can pass either the `val` lambda shown here or a `ref` lambda whose `apply` method can be called through a read-only reference. You'll see how these permissions fit together in [Reference Capabilities](../reference-capabilities/reference-capabilities.md).
+The `reduce` method in this example requires the lambda type for the `f` parameter to require a reference capability of `val`. The lambda object passed in as an argument does not need to declare an explicit reference capability because `val` is the default for a lambda that does not capture anything.
 
 As mentioned previously the lambda desugars to an object literal with an `apply` method. The reference capability for the `apply` method defaults to `box` like any other method. In a lambda that captures references, this needs to be `ref` if the function needs to modify any of the captured variables or call `ref` methods on them. The reference capability for the method (versus the reference capability for the object which was described above) is defined by putting the capability before the parenthesized argument list.
 
