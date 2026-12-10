@@ -2,14 +2,6 @@
 
 MkDocs-based tutorial site for the Pony programming language.
 
-<!-- contributor-only -->
-## Contributing with an AI assistant
-
-Load the `pony-skills` skill when you start work on this project (see [ponylang/llm-skills](https://github.com/ponylang/llm-skills) to install or update it). Use the Pony skills it identifies for your task.
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md).
-<!-- /contributor-only -->
-
 ## Writing tutorial prose
 
 Before drafting or revising a lesson, read [Variables](docs/expressions/variables.md) and [Actors](docs/types/actors.md). In Variables, notice how the author introduces a declaration, walks through what it does, and answers a question the reader might ask next. In Actors, notice how the author starts with a class the reader already knows and changes the example to teach a new concept.
