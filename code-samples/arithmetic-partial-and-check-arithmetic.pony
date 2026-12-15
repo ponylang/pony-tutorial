@@ -16,9 +16,9 @@ actor Main
     // checked arithmetic
     let result =
       match USize.max_value().addc(env.args.size())
-      | (let result: USize, false) =>
-        // use result
-        env.out.print(result.string())/*
+      | (let sum: USize, false) =>
+        // use sum
+        env.out.print(sum.string())/*
         ...
         */
       | (_, true) =>
