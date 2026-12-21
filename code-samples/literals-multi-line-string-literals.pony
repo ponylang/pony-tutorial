@@ -1,5 +1,0 @@
-let stacked_ponies = "
-🐎
-🐎
-🐎
-"

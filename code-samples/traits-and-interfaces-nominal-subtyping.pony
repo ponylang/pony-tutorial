@@ -1,1 +1,0 @@
-class Name is Stringable
