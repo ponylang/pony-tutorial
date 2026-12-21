@@ -1,1 +1,0 @@
-class Foo[A: Any #any]

@@ -1,21 +1,7 @@
 # Pony Tutorial
 
-Accompanying language tutorial for Pony -- an open-source, object-oriented, actor-model, capabilities-secure, high-performance programming language.
+The Pony Tutorial has moved to the unified Pony website.
 
-## Status
+[Read the Pony Tutorial](https://www.ponylang.io/learn/tutorial/). The maintained source is in the [`tutorial` directory of `ponylang/ponylang-website`](https://github.com/ponylang/ponylang-website/tree/main/tutorial).
 
-The Pony Tutorial is still in-progress. It covers many of the ideas and functionality of Pony, however there remain elements of the language not adequately explained in the Pony Tutorial.
-
-## Contributing
-
-We welcome contributions to the Pony Tutorial. Before contributing, please read through [CONTRIBUTING.md](CONTRIBUTING.md).
-
-If you are looking for a way to contribute, check out the [Good First Issues](https://github.com/ponylang/pony-tutorial/issues?q=is:issue+is:open+label:%22good+first+issue%22).
-
-## Discussion
-
-If you would like to discuss changes to the Pony Tutorial or topics which need further clarification, please open a new topic on our community Zulip in the [**#tutorial**](https://ponylang.zulipchat.com/#narrow/stream/tutorial) stream.
-
-## License
-
-All content in the Pony Tutorial is covered by the terms presented in [LICENSE](LICENSE).
+This repository keeps the rules that redirect the old Tutorial URLs. The [last standalone edition](https://github.com/ponylang/pony-tutorial/tree/d00d5726a4488d33161f54c3ab8f4b7f3cfcc1fc/docs) is available in Git history.
